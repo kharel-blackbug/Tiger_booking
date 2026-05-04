@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conference Room — Book a Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-icon">&#9635;</span>
+      <div>
+        <div class="brand-name">The Conference Room</div>
+        <div class="brand-sub">Booking Portal</div>
+      </div>
+    </div>
+    <a href="admin/login.html" class="nav-admin-link">Admin Login →</a>
+  </div>
+</nav>
+
+<main class="main-wrap">
+  <section class="hero">
+    <h1>Reserve the Conference Room</h1>
+    <p>Submit your request below. All bookings require admin approval before confirmation.</p>
+  </section>
+
+  <div class="portal-grid">
+
+    <!-- LEFT: CALENDAR -->
+    <aside class="cal-panel">
+      <div class="panel-card">
+        <div class="panel-title">Availability</div>
+        <div class="cal-nav">
+          <button class="cal-btn" id="prev-month">&#8592;</button>
+          <span class="cal-month-label" id="cal-title"></span>
+          <button class="cal-btn" id="next-month">&#8594;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-approved"></span>Confirmed</span>
+          <span class="legend-item"><span class="dot dot-pending"></span>Pending</span>
+          <span class="legend-item"><span class="dot dot-free"></span>Free</span>
+        </div>
+      </div>
+
+      <div class="panel-card" id="day-slots-card" style="display:none">
+        <div class="panel-title">Slots on <span id="day-label"></span></div>
+        <div id="day-slots"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: BOOKING FORM -->
+    <section class="form-panel">
+      <div class="panel-card">
+        <div class="panel-title">Request a Booking</div>
+
+        <div id="form-alert" class="alert" style="display:none"></div>
+        <div id="form-success" class="success-box" style="display:none">
+          <div class="success-icon">✓</div>
+          <h3>Request Submitted!</h3>
+          <p>Your booking request is now <strong>pending review</strong>. The admin will confirm or decline your slot shortly.</p>
+          <button class="btn btn-outline" onclick="resetForm()">Submit Another Request</button>
+        </div>
+
+        <form id="booking-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="f-name" name="name" placeholder="e.g. Jane Smith" required>
+            </div>
+            <div class="field">
+              <label for="f-designation">Designation <span class="req">*</span></label>
+              <input type="text" id="f-designation" name="designation" placeholder="e.g. Director, Manager">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="f-phone" name="phone" placeholder="+1 555 000 0000">
+            </div>
+            <div class="field">
+              <label for="f-org">Organization / Agency <span class="req">*</span></label>
+              <input type="text" id="f-org" name="org" placeholder="e.g. ABC Corporation">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-date">Date <span class="req">*</span></label>
+              <input type="date" id="f-date" name="date" required>
+            </div>
+            <div class="field">
+              <label>Time <span class="req">*</span></label>
+              <div class="time-row">
+                <input type="time" id="f-start" name="start" value="09:00">
+                <span class="time-sep">to</span>
+                <input type="time" id="f-end" name="end" value="10:00">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="f-email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="f-purpose">Purpose of Meeting <span class="optional">(optional)</span></label>
+            <textarea id="f-purpose" name="purpose" rows="3" placeholder="Brief description of your meeting..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span id="btn-text">Submit Booking Request</span>
+            <span id="btn-loader" style="display:none">Submitting…</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2025 The Conference Room. All bookings subject to admin approval.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

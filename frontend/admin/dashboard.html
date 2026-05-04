@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Conference Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-icon">&#9635;</span>
+      <div>
+        <div class="brand-name">The Conference Room</div>
+        <div class="brand-sub">Admin Dashboard</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span class="nav-admin-link" id="admin-email-label" style="cursor:default;opacity:.7"></span>
+      <a href="../index.html" class="nav-admin-link">Public Portal</a>
+      <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-wrap">
+
+  <!-- Stats row -->
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card"><div class="stat-label">Total</div><div class="stat-value" id="stat-total">—</div></div>
+    <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value pending" id="stat-pending">—</div></div>
+    <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-value approved" id="stat-approved">—</div></div>
+    <div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-value rejected" id="stat-rejected">—</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="filter-pills" id="status-filters">
+      <button class="pill active" data-status="all" onclick="setFilter('all',event)">All</button>
+      <button class="pill" data-status="Pending" onclick="setFilter('Pending',event)">Pending</button>
+      <button class="pill" data-status="Approved" onclick="setFilter('Approved',event)">Approved</button>
+      <button class="pill" data-status="Rejected" onclick="setFilter('Rejected',event)">Rejected</button>
+    </div>
+    <div class="filter-inputs">
+      <input type="date" id="filter-date" class="filter-input" placeholder="Filter by date" onchange="renderTable()">
+      <input type="text" id="filter-org" class="filter-input" placeholder="Filter by agency…" oninput="renderTable()">
+      <button class="btn btn-outline btn-sm" onclick="clearFilters()">Clear</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <table class="bookings-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Requester</th>
+          <th>Organization</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Purpose</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookings-tbody">
+        <tr><td colspan="8" class="table-loading">Loading bookings…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal" style="display:none" onclick="closeEditModal(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Edit Booking</h3>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div id="edit-alert" class="alert" style="display:none"></div>
+    <div class="form-row">
+      <div class="field"><label>Name</label><input type="text" id="e-name"></div>
+      <div class="field"><label>Designation</label><input type="text" id="e-designation"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Phone</label><input type="tel" id="e-phone"></div>
+      <div class="field"><label>Organization</label><input type="text" id="e-org"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Date</label><input type="date" id="e-date"></div>
+      <div class="field">
+        <label>Time</label>
+        <div class="time-row">
+          <input type="time" id="e-start">
+          <span class="time-sep">to</span>
+          <input type="time" id="e-end">
+        </div>
+      </div>
+    </div>
+    <div class="field"><label>Purpose</label><textarea id="e-purpose" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>
